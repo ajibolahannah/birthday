@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <style type="text/css">
+
+        /* ── BACKGROUND EFFECTS ── */
+        .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .star  { position: absolute; border-radius: 50%; background: white; animation: twinkle var(--d) ease-in-out infinite alternate; }
+        @keyframes twinkle {
+            from { opacity: var(--min); transform: scale(1); }
+            to   { opacity: 1; transform: scale(1.7); }
+        }
+        .blob  { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; animation: blob-drift 10s ease-in-out infinite alternate; }
+        .blob1 { width:400px; height:400px; background:rgba(255,105,180,0.18); top:-100px; left:-100px; }
+        .blob2 { width:350px; height:350px; background:rgba(160,80,220,0.18); bottom:-80px; right:-80px; animation-delay:-4s; }
+        .blob3 { width:300px; height:300px; background:rgba(255,180,100,0.1); top:40%; left:50%; animation-delay:-7s; }
+        @keyframes blob-drift {
+            from { transform: translate(0,0) scale(1); }
+            to   { transform: translate(30px,20px) scale(1.1); }
+        }
+        .petals { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .petal  { position: absolute; top: -60px; font-size: var(--fs); animation: fall var(--fd) linear infinite; animation-delay: var(--fdelay); }
+        @keyframes fall {
+            0%   { transform: translateY(-60px) rotate(0deg) translateX(0); opacity: 0.9; }
+            50%  { transform: translateY(50vh) rotate(180deg) translateX(var(--sway)); opacity: 0.7; }
+            100% { transform: translateY(110vh) rotate(360deg) translateX(0); opacity: 0; }
+        }
+        .confetti-piece {
+            position: fixed; width: 8px; height: 14px; top: -20px; border-radius: 2px;
+            animation: confetti-fall var(--cfd) ease-out forwards;
+            animation-delay: var(--cfdel); opacity: 0; z-index: 999; pointer-events: none;
+        }
+        @keyframes confetti-fall {
+            0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; }
+            70%  { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(var(--cfrot)) translateX(var(--cfx)); opacity: 0; }
+        }
+
+        /* ══════════ ORIGINAL CSS ══════════ */
+        body {
+            margin: 0;
+            background: #070533;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            overflow-y: hidden;
+            overflow-x: hidden;
+        }
+
+        .card {
+            position: relative;
+            width: 80%;
+            height: 75vh;
+            border: 10px solid rgb(192, 229, 255);
+            margin: 30px auto 0 auto;
+            box-shadow: inset 10px 0px 15px 0px rgba(0, 0, 0, 0.1);
+            background-image:url("./david.jpg");
+            /* linear-gradient(to bottom, rgba(134, 110, 110, 0.53), rgba(255, 255, 255, 0.701)), */
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            margin-bottom: 30px;
+            background-color: #e6f0e6;
+            z-index: 10;
+        }
+
+        .card.flipped .front {
+            transform: perspective(800px) rotateY(-170deg);
+            background-color: #41718d;
+        }
+
+        .card.flipped .back {
+            transform: perspective(500px) rotateY(-170deg);
+            box-shadow: 7px 0px 5px 0px rgba(0, 0, 0, 0.3), inset 2px 0px 15px 0px rgba(0, 0, 0, 0.1);
+            background-color: #d2dcd2;
+        }
+
+        .card .text-container {
+            width: 90%;
+            height: 100%;
+            margin: auto;
+            overflow-y: scroll;
+        }
+
+        .text-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card .text-container #head {
+            font-family: 'Nobile', sans-serif;
+            font-size: 1.5em;
+            margin: 60px auto 30px auto;
+        }
+
+        .card p {
+            text-shadow: 1px 2px 3px  rgb(39, 41, 43);
+            font-size: 1.5em;
+            line-height: 1.4;
+            font-family: 'Nobile';
+            color: #efe9e9;
+            font-style: italic;
+            text-align: center;
+            margin: 30px auto 0px auto;
+        }
+
+        .card .front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            margin: -10px 0px 0px -10px;
+            border: 10px solid  rgb(192, 229, 255);
+            backface-visibility: hidden;
+            background-color:  rgb(192, 229, 255);
+            background-size: contain;
+            transform-style: preserve-3d;
+            transform-origin: 0% 50%;
+            transform: perspective(800px) rotateY(0deg);
+            transition: all 0.8s ease-in-out;
+        }
+
+        .card .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 10px solid  rgb(192, 229, 255);
+            margin: -10px 0px 0px -10px;
+            backface-visibility: visible;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, .5));
+            transform-style: preserve-3d;
+            transform-origin: 0% 50%;
+            transform: perspective(800px) rotateY(0deg);
+            transition: all 0.8s ease-in-out;
+            /* ── hannah.jpg as inner card background ── */
+            background-image: linear-gradient(to bottom, rgba(20,5,40,0.35), rgba(20,5,40,0.6)),
+                url("hannah.jpg");
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        .mans {
+            color: rgb(77, 52, 56);
+            font-size: 1.1rem;
+        }
+
+        .imgset {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            box-shadow: 0px 6px 11px 7px rgba(0, 0, 0, 0.22);
+            border-radius: 5px;
+        }
+
+        .imgset img {
+            height: 100%;
+            box-shadow: 0px 6px 11px 7px rgba(0, 0, 0, 0.22);
+            border-radius: 5px;
+        }
+
+        .button-container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        #toggleButton {
+            padding: 10px 20px;
+            background-color:  rgb(192, 229, 255);
+            color: black;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 22px;
+        }
+
+        .nop { color: #000000; }
+        .glo { height: 80px; width: 90px; }
+
+    </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+<div class="petals" id="petals"></div>
+
+<div class="card" id="card">
+    <div class="back"></div>
+    <div class="front">
+        <div class="imgset">
+            <img width="100%" src="butterffly2.jpg">
+        </div>
+    </div>
+    
+    <div class="text-container" id="bam">
+        <p id="head">Happy Belated Birthday, David! 🎂🌸</p>
+        <h5 class="mans">@David</h5>
+        <p>
+            Happy Birthday to you 🎉🎂 Today is a special day to celebrate your life and the amazing journey ahead of you. Wishing you happiness, peace, good health, and success as you begin this new age ✨
+            <br><br>
+            <b>
+              May this year bring you growth, progress, and many great opportunities 🌟 May every effort you make lead to something rewarding, and may your dreams gradually become reality. 
+            </b><br>
+            <br>As you grow older, may you gain more wisdom, strength, and joy 🙏(may you also grow taller) May each day ahead be better than the last, filled with reasons to smile and moments to be grateful for 😊
+            
+            <br><br>
+
+
+            I hope your birthday is as beautiful, fun, and full of life
+            as you are (are you full of life?). You deserved every single moment of it. 🎉
+            <br><br>
+            <b>
+                May this new year of your life bring you
+                everything your heart has been quietly wishing for. 🙏✨
+            </b>
+            <br><br>
+            sweet or not — this wish comes with all the love in the world. 🌺❤️
+        </p>
+    </div>
+</div>
+
+<div class="button-container">
+    <button id="toggleButton">Open Card ❤</button>
+</div>
+
+<script>
+    /* Stars */
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 160; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        const size = Math.random() * 2.5 + 0.3;
+        s.style.cssText = `
+            width:${size}px; height:${size}px;
+            left:${Math.random()*100}%;
+            top:${Math.random()*100}%;
+            --min:${(Math.random()*0.3+0.05).toFixed(2)};
+            --d:${(Math.random()*3+1.5).toFixed(1)}s;
+            animation-delay:${(Math.random()*4).toFixed(1)}s;
+        `;
+        starsEl.appendChild(s);
+    }
+
+    /* Petals */
+    const petalsEl = document.getElementById('petals');
+    const petalEmojis = ['🌸','🌺','✿','❀','🌷','✦','💕','⋆'];
+    for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+        const sway = (Math.random() * 160 - 80).toFixed(0);
+        p.style.cssText = `
+            left:${Math.random()*100}%;
+            --fs:${(Math.random()*1.2+0.6).toFixed(1)}rem;
+            --fd:${(Math.random()*8+6).toFixed(1)}s;
+            --fdelay:-${(Math.random()*14).toFixed(1)}s;
+            --sway:${sway}px;
+        `;
+        petalsEl.appendChild(p);
+    }
+
+    /* Confetti */
+    function spawnConfetti() {
+        const colors = ['#ff85b3','#ffb347','#a8d8ea','#f8e1f4','#ffe066','#b5ead7','#fff'];
+        for (let i = 0; i < 70; i++) {
+            const c = document.createElement('div');
+            c.className = 'confetti-piece';
+            c.style.cssText = `
+                left:${Math.random()*100}%;
+                background:${colors[Math.floor(Math.random()*colors.length)]};
+                transform:rotate(${Math.random()*360}deg);
+                --cfd:${(Math.random()*2+1.5).toFixed(1)}s;
+                --cfdel:${(Math.random()*0.8).toFixed(2)}s;
+                --cfrot:${(Math.random()*720-360).toFixed(0)}deg;
+                --cfx:${(Math.random()*300-150).toFixed(0)}px;
+            `;
+            document.body.appendChild(c);
+            c.addEventListener('animationend', () => c.remove());
+        }
+    }
+
+    /* Toggle — original */
+    document.getElementById('toggleButton').addEventListener('click', function() {
+        var card = document.querySelector('.card');
+        card.classList.toggle('flipped');
+        var button = document.getElementById('toggleButton');
+        if (card.classList.contains('flipped')) {
+            button.textContent = 'Close Card ❤❤';
+            spawnConfetti();
+        } else {
+            button.textContent = 'Open Card ❤';
+        }
+    });
+</script>
+
+</body>
+</html>
